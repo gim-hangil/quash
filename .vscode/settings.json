@@ -1,0 +1,15 @@
+{
+	"Lua.runtime.version": "LuaJIT",
+	"Lua.diagnostics.globals": [
+		"love",
+		"lldebugger",
+	],
+	"Lua.workspace.library": [
+		"${3rd}/love2d/library",
+	],
+	"Lua.workspace.checkThirdParty": false,
+	"editor.rulers": [
+		{ "column": 80, "color": "#6c6f85" },
+		{"column": 120, "color": "#9ca0b0" },
+	],
+}
