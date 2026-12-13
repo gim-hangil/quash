@@ -1,5 +1,5 @@
 local Base = require('lib.knife.base')
-local Sprite = require('src.entities.sprite')
+local Sprite = require('src.components.sprite')
 local drawSprite = require('src.systems.drawsprite')
 local applyVelocity = require('src.systems.applyvelocity')
 
