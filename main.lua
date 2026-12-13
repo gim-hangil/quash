@@ -1,0 +1,31 @@
+if arg[2] == "debug" then
+    require("lldebugger").start()
+end
+
+local GameState, Menu
+
+function love.load()
+	love.graphics.setDefaultFilter('nearest', 'nearest')
+
+	GameState = require('lib.hump.gamestate')
+
+	Menu = require('src.states.menu')
+
+	GameState.registerEvents()
+	GameState.switch(Menu())
+end
+
+function love.resize(w, y)
+	SCALE = math.floor(math.min(w / WIDTH, y / HEIGHT) + 0.5)
+	love.window.setMode(WIDTH * SCALE, HEIGHT * SCALE, { resizable = true })
+end
+
+local love_errorhandler = love.errorhandler
+
+function love.errorhandler(msg)
+    if lldebugger then
+        error(msg, 2)
+    else
+        return love_errorhandler(msg)
+    end
+end
