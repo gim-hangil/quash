@@ -1,5 +1,6 @@
 local Base = require('lib.knife.base')
 local Ball = require('src.entities.ball')
+local Paddle = require('src.entities.paddle')
 local drawSprite = require('src.systems.drawsprite')
 local updateSprite = require('src.systems.updatesprite')
 
@@ -8,6 +9,7 @@ local updateSprite = require('src.systems.updatesprite')
 local Game = Base:extend({
 	entities = {
 		Ball(32, 32),
+		Paddle(32, 60)
 	},
 })
 
