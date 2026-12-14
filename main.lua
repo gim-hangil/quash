@@ -6,6 +6,8 @@ local GameState, Game
 
 function love.load()
 	love.graphics.setDefaultFilter('nearest', 'nearest')
+	math.randomseed(os.time())
+	math.random()
 
 	GameState = require('lib.hump.gamestate')
 

@@ -21,6 +21,7 @@ end
 
 function Game:draw()
 	love.graphics.scale(SCALE)
+	love.graphics.clear(25 / 255, 61 / 255, 63 / 255)
 	for _, entity in ipairs(self.entities) do
 		entity:draw()
 	end
