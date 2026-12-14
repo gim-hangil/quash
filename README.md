@@ -42,3 +42,5 @@ features are subject to change.
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+Third-party libraries are subject to their respective licenses.
