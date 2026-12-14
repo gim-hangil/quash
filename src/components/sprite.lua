@@ -30,4 +30,20 @@ function Sprite:constructor(filename, w, h, fps)
 	self.timer = 0
 end
 
+---@param dt number
+function Sprite:update(dt)
+	self.timer = self.timer + dt
+	if self.timer >= 1 / self.fps then
+		self.timer = self.timer - 1 / self.fps
+		self.currentQuad = self.currentQuad % #self.quads + 1
+	end
+end
+
+---@param position Vector
+function Sprite:draw(position)
+	local x, y = position:unpack()
+	local cx, cy = math.floor(x - self.w / 2), math.floor(y - self.h / 2)
+	love.graphics.draw(self.image, self.quads[self.currentQuad], cx, cy)
+end
+
 return Sprite
