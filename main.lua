@@ -17,8 +17,8 @@ function love.load()
 	GameState.switch(Game())
 end
 
-function love.resize(w, y)
-	SCALE = math.floor(math.min(w / WIDTH, y / HEIGHT) + 0.5)
+function love.resize(w, h)
+	SCALE = math.floor(math.min(w / WIDTH, h / HEIGHT) + 0.5)
 	love.window.setMode(WIDTH * SCALE, HEIGHT * SCALE, { resizable = true })
 end
 
