@@ -40,10 +40,11 @@ function Sprite:update(dt)
 end
 
 ---@param position Vector
-function Sprite:draw(position)
+---@param frame integer?
+function Sprite:draw(position, frame)
 	local x, y = position:unpack()
 	local cx, cy = math.floor(x - self.w / 2), math.floor(y - self.h / 2)
-	love.graphics.draw(self.image, self.quads[self.currentQuad], cx, cy)
+	love.graphics.draw(self.image, self.quads[frame or self.currentQuad], cx, cy)
 end
 
 return Sprite
