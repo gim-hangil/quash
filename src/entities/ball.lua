@@ -6,9 +6,9 @@ local Vector = require('lib.hump.vector')
 ---@field sprite Sprite
 ---@field position Vector
 ---@field velocity Vector
----@field trajectory Vector[]
----@field trajectory_image love.Image[]
----@field trajectoryTimer number
+---@field trail_sprite Sprite
+---@field trail_position Vector[]
+---@field trail_timer number
 local Ball = Entity:extend()
 
 ---@param x number
@@ -16,35 +16,29 @@ local Ball = Entity:extend()
 function Ball:constructor(x, y)
 	self.sprite = Sprite('assets/ball.png', 5, 5, 16)
 	self.position = Vector(x, y)
-	self.trajectory = {}
-	self.trajectory_image = {}
-	for i = 1, 5 do
-		table.insert(self.trajectory_image, love.graphics.newImage('assets/ball-trajectory-' .. i .. '.png'))	
-	end
+	self.trail_sprite = Sprite('assets/ball-trail.png', 5, 5)
+	self.trail_position = {}
+	self.trail_timer = 0
 	self.velocity = Vector.randomDirection(32)
-	self.trajectoryTimer = 0
 end
 
 ---@param dt number
 function Ball:update(dt)
-	self.trajectoryTimer = self.trajectoryTimer + dt
-	if self.trajectoryTimer >= 0.03 then
-		table.insert(self.trajectory, 1, self.position:clone())
-		self.trajectoryTimer = 0
+	self.trail_timer = self.trail_timer + dt
+	if self.trail_timer >= 0.03 then
+		table.insert(self.trail_position, 1, self.position:clone())
+		self.trail_timer = 0
 	end
-	if #self.trajectory > 5 then
-		table.remove(self.trajectory, #self.trajectory)
+	if #self.trail_position > 5 then
+		table.remove(self.trail_position, #self.trail_position)
 	end
 	self.sprite:update(dt)
 	self.position = self.position + self.velocity * dt
 end
 
 function Ball:draw()
-	for i = 1, #self.trajectory do
-		local image = self.trajectory_image[i]
-		local x, y = self.trajectory[i].x, self.trajectory[i].y
-		local w, h = image:getDimensions()
-		love.graphics.draw(image, math.floor(x - w / 2), math.floor(y - h / 2))
+	for i = 1, #self.trail_position do
+		self.trail_sprite:draw(self.trail_position[i], i)
 	end
 	self.sprite:draw(self.position)
 end
