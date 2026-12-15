@@ -1,11 +1,13 @@
-local Base = require('lib.knife.base')
-
----@class Entity: Base
+---@class Entity
 ---@field position Vector
 ---@field sprite Sprite
----@field extend fun(self, ...): Entity
----@overload fun(): Entity
-local Entity = Base:extend()
+local Entity = {}
+
+---@return Entity
+function Entity:new()
+	local instance = setmetatable({}, { __index = self })
+	return instance
+end
 
 ---@param dt number
 function Entity:update(dt)

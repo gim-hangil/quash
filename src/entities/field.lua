@@ -1,20 +1,24 @@
 local Entity = require('src.entities.entity')
-local Vector = require('lib.hump.vector')
+local Vector = require('lib.vector')
 local Sprite = require('src.components.sprite')
 
 ---@class Field: Entity
 ---@field sprite Sprite
 ---@field position Vector
 ---@field ball Ball
-local Field = Entity:extend()
+local Field = Entity:new()
 
 ---@param x number
 ---@param y number
 ---@param ball Ball
-function Field:constructor(x, y, ball)
-	self.sprite = Sprite('assets/field.png')
-	self.position = Vector(x, y)
-	self.ball = ball
+---@return Field
+function Field:new(x, y, ball)
+	local instance = setmetatable({
+		sprite = Sprite:new('assets/field.png'),
+		position = Vector(x, y),
+		ball = ball,
+	}, { __index = self })
+	return instance
 end
 
 function Field:draw()

@@ -1,25 +1,28 @@
-local Base = require('lib.knife.base')
-local Vector = require('lib.hump.vector')
+local Vector = require('lib.vector')
 local Camera = require('src.components.camera')
 local Sprite = require('src.components.sprite')
 local Ball = require('src.entities.ball')
 local Paddle = require('src.entities.paddle')
 
----@class Game: Base
+---@class Game
 ---@field entities Entity[]
 ---@field camera Camera
 ---@field bg_pattern Sprite
-local Game = Base:extend()
+local Game = {}
+Game.__index = Game
 
-function Game:constructor()
-	local ball = Ball(0, 0)
-	local paddle = Paddle(0, HEIGHT - 5, ball)
-	self.bg_pattern = Sprite('assets/pattern.png')
-	self.entities = {
-		ball,
-		paddle,
-	}
-	self.camera = Camera(ball)
+function Game:new()
+	local ball = Ball:new(0, 0)
+	local paddle = Paddle:new(0, HEIGHT - 5, ball)
+	local instance = setmetatable({
+		entities = {
+			ball,
+			paddle,
+		},
+		camera = Camera:new(ball),
+		bg_pattern = Sprite:new('assets/pattern.png'),
+	}, self)
+	return instance
 end
 
 function Game:update(dt)

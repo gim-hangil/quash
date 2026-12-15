@@ -1,6 +1,6 @@
 local Entity = require('src.entities.entity')
 local Sprite = require('src.components.sprite')
-local Vector = require('lib.hump.vector')
+local Vector = require('lib.vector')
 
 ---@class Ball: Entity
 ---@field sprite Sprite
@@ -9,18 +9,21 @@ local Vector = require('lib.hump.vector')
 ---@field trail_sprite Sprite
 ---@field trail_position Vector[]
 ---@field trail_timer number
----@overload fun(x: number, y: number): Ball
-local Ball = Entity:extend()
+local Ball = Entity:new()
 
 ---@param x number
 ---@param y number
-function Ball:constructor(x, y)
-	self.sprite = Sprite('assets/ball.png', 5, 5, 16)
-	self.position = Vector(x, y)
-	self.trail_sprite = Sprite('assets/ball-trail.png', 5, 5)
-	self.trail_position = {}
-	self.trail_timer = 0
-	self.velocity = Vector(0, 32)
+---@return Ball
+function Ball:new(x, y)
+	local instance = setmetatable({
+		sprite = Sprite:new('assets/ball.png', 5, 5, 16),
+		position = Vector(x, y),
+		trail_sprite = Sprite:new('assets/ball-trail.png', 5, 5),
+		trail_position = {},
+		trail_timer = 0,
+		velocity = Vector(0, 32),
+	}, { __index = self })
+	return instance
 end
 
 ---@param dt number

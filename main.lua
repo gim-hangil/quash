@@ -9,12 +9,12 @@ function love.load()
 	math.randomseed(os.time())
 	math.random()
 
-	GameState = require('lib.hump.gamestate')
+	GameState = require('lib.gamestate')
 
 	Game = require('src.states.game')
 
 	GameState.registerEvents()
-	GameState.switch(Game())
+	GameState.switch(Game:new())
 end
 
 function love.resize(w, h)

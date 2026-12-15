@@ -1,28 +1,32 @@
-local Base = require('lib.knife.base')
-local Vector = require('lib.hump.vector')
+local Vector = require('lib.vector')
 
 local SCREEN_HALF_WIDTH = math.floor(WIDTH / 2)
 local SCREEN_HALF_HEIGHT = math.floor(HEIGHT / 2)
 
----@class Camera: Base
+---@class Camera
 ---@field target Entity
 ---@field offset Vector
-local Camera = Base:extend()
+local Camera = {}
+Camera.__index = Camera
 
 ---@param target Entity
-function Camera:constructor(target)
-	self.offset = Vector(0, 0)
-	self.target = target
+---@return Camera
+function Camera:new(target)
+	local instance = setmetatable({
+		offset = Vector(0, 0),
+		target = target,
+	}, { __index = self })
+	return instance
 end
 
 function Camera:update()
 	local position = self.target.position
 	local sprite = self.target.sprite
 
-	local x = math.floor(position.x - sprite.w / 2)
-	local y = math.floor(position.y - sprite.h / 2)
-	local w_half = math.floor(sprite.w / 2)
-	local h_half = math.floor(sprite.h / 2)
+	local x = math.floor(position.x - sprite.size.x / 2)
+	local y = math.floor(position.y - sprite.size.y / 2)
+	local w_half = math.floor(sprite.size.x / 2)
+	local h_half = math.floor(sprite.size.y / 2)
 
 	self.offset = Vector(
 		SCREEN_HALF_WIDTH - x - w_half,

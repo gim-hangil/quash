@@ -28,8 +28,6 @@ love .
 - [hump](https://github.com/vrld/hump)
   - `gamestate` — Game state management.
   - `vector` — 2D vector mathematics.
-- [knife](https://github.com/airstruck/knife)
-  - `base` — Lightweight object-oriented programming.
 
 All libraries are included in the repository. No additional installation is
 required.
