@@ -30,13 +30,11 @@ function Camera:update()
 	)
 end
 
----@param entities Entity[]
-function Camera:draw(entities)
+---@param callback fun()
+function Camera:draw(callback)
 	love.graphics.push()
 	love.graphics.translate(self.offset.x, self.offset.y)
-	for _, entity in ipairs(entities) do
-		entity:draw()
-	end
+	callback()
 	love.graphics.pop()
 end
 

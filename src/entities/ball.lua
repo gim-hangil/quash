@@ -9,6 +9,7 @@ local Vector = require('lib.hump.vector')
 ---@field trail_sprite Sprite
 ---@field trail_position Vector[]
 ---@field trail_timer number
+---@overload fun(x: number, y: number): Ball
 local Ball = Entity:extend()
 
 ---@param x number
@@ -19,7 +20,7 @@ function Ball:constructor(x, y)
 	self.trail_sprite = Sprite('assets/ball-trail.png', 5, 5)
 	self.trail_position = {}
 	self.trail_timer = 0
-	self.velocity = Vector.randomDirection(32)
+	self.velocity = Vector(0, 32)
 end
 
 ---@param dt number
